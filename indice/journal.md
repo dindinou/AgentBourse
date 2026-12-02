@@ -29,3 +29,32 @@ Argent fictif uniquement. Pas un conseil en investissement.
 
 - 1 action(s) sans cours aujourd'hui : valeur inchangée pour elles.
 - Portefeuille fictif : **10 550.60 €** ; indice : 105.61 (base 100 au lancement).
+
+## 2026-12-02
+
+- 2 action(s) sans cours aujourd'hui : valeur inchangée pour elles.
+- **Sortie immédiate** de Nongfu Spring Co., Ltd. (9633.HK) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Singapore Telecommunications Limited (Z74.SI) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de NEC Corporation (6701.T) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Strategy Inc (MSTR) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Dassault Systèmes SE (DSY.PA) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Piotech Inc. (688072.SS) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Neurocrine Biosciences, Inc. (NBIX) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Watsco, Inc. (WSO) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Yunnan Aluminium Co., Ltd. (000807.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Fabrinet (FN) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Shenzhen New Industries Biomedical Engineering Co., Ltd. (300832.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de CSPC Innovation Pharmaceutical Co., Ltd. (300765.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Kunlun Tech Co., Ltd. (300418.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Sichuan Huafeng Technology Co., LTD. (688629.SS) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Hangzhou Silan Microelectronics Co., Ltd. (600460.SS) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Giant Network Group Co., Ltd. (002558.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Shanghai RAAS Blood Products Co., Ltd. (002252.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Ningbo Orient Wires & Cables Co.,Ltd. (603606.SS) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Beijing New Building Materials Public Limited Company (000786.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Sinomine Resource Group Co., Ltd. (002738.SZ) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de Clicks Group Limited (CLS.JO) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de PI Industries Limited (PIIND.NS) : plus aucun fonds islamique ne la garde.
+- **Sortie immédiate** de PT Bumi Resources Minerals Tbk (BRMS.JK) : plus aucun fonds islamique ne la garde.
+- Achats et ventes fictifs pour revenir aux poids cibles : frais 0.92 €.
+- Portefeuille fictif : **10 589.57 €** ; indice : 106.01 (base 100 au lancement).
