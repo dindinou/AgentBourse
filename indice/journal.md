@@ -58,3 +58,8 @@ Argent fictif uniquement. Pas un conseil en investissement.
 - **Sortie immédiate** de PT Bumi Resources Minerals Tbk (BRMS.JK) : plus aucun fonds islamique ne la garde.
 - Achats et ventes fictifs pour revenir aux poids cibles : frais 0.92 €.
 - Portefeuille fictif : **10 589.57 €** ; indice : 106.01 (base 100 au lancement).
+
+## 2026-12-03
+
+- 1 action(s) sans cours aujourd'hui : valeur inchangée pour elles.
+- Portefeuille fictif : **10 775.55 €** ; indice : 107.87 (base 100 au lancement).
