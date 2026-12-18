@@ -7,6 +7,7 @@
 - Détail de fonctionnement : `docs/fonctionnement-v1.md`. Chiffres et étapes datés : `docs/historique.md`.
 
 ## Prochaine étape
+- **Météo des actualités** (18/12) : chaque soir, `recuperer_actualites.py` rassemble les titres (8 médias + Yahoo pour les 15 plus grosses lignes), puis Claude Haiku (via l'abonnement de Salahdin, secret `CLAUDE_CODE_OAUTH_TOKEN`) écrit `indice/meteo.md` et `indice/meteo.csv`. **Mode observateur** : ne touche pas au portefeuille. Dans 1 à 2 mois, comparer les niveaux de risque aux mouvements réels avant de le laisser agir.
 - Agent du soir réparé le 18/12 (iShares a changé son site le 9/12 ; on lit maintenant ses données JSON). Si un mail « failed » revient : `gh run view <id> --log-failed`.
 - Une même entreprise peut entrer deux fois (ex. Samsung actions ordinaires et préférentielles) : à regrouper.
 - Mettre le tableau de bord en ligne (Streamlit Community Cloud, gratuit) pour le CV.
@@ -26,5 +27,5 @@
 - Le programme ne dit jamais « halal » tout court : il dit **selon quelle norme**, avec une légende et un avertissement (outil de tri, ne remplace pas un savant).
 - Le niveau le plus haut s'appelle « Conforme à l'unanimité » et pas « 100 % halal » : les chiffres viennent de Yahoo Finance et peuvent être faux ou incomplets.
 - Données : Yahoo Finance (monde entier) plutôt que la SEC (États-Unis seulement).
-- Pas d'appel IA dans le moteur de calcul. Nombres réglables dans `agentbourse/config.py`.
+- Pas d'appel IA dans le moteur de calcul halal ; l'IA lit seulement les nouvelles, à côté (décidé le 18/12). Nombres réglables dans `agentbourse/config.py`.
 - Dépôt public : aucune clé ni donnée perso dans le code.

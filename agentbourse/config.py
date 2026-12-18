@@ -156,3 +156,20 @@ INDICE_FRAIS_POURCENT = 0.001             # frais du portefeuille fictif sur cha
 INDICE_ANALYSES_EN_PARALLELE = 2          # nombre d'actions analysées en même temps (plus = Yahoo bloque)
 INDICE_ESSAIS = 6                         # nouveaux essais quand Yahoo freine
 INDICE_PAUSE_SECONDES = 30                # pause avant un nouvel essai (augmente à chaque fois)
+
+# --- Nouvelles du soir (lues par Claude, mode observateur) ---------------------------------
+# Flux gratuits des médias (RSS). On peut en ajouter ou en retirer librement.
+ACTUALITES_FLUX = {
+    "BBC monde": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "BBC économie": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
+    "CNBC": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "Réserve fédérale américaine": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "Banque centrale européenne": "https://www.ecb.europa.eu/rss/press.html",
+    "Le Monde économie": "https://www.lemonde.fr/economie/rss_full.xml",
+    "France 24": "https://www.france24.com/fr/rss",
+}
+ACTUALITES_HEURES = 36             # on garde les nouvelles plus récentes que ça
+ACTUALITES_PAR_FLUX = 15           # nombre maximum de titres par média
+ACTUALITES_NB_ACTIONS = 15         # nouvelles propres aux N plus grosses lignes du portefeuille
+ACTUALITES_PAR_ACTION = 3          # nombre maximum de nouvelles par action

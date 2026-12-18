@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write             # pour enregistrer les résultats dans le dépôt
+  id-token: write             # demandé par l'action Claude pour s'identifier
 
 concurrency:
   group: agent-du-soir
@@ -17,6 +18,9 @@ jobs:
   agent:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      # « true » seulement si Salahdin a enregistré son jeton Claude dans les secrets du dépôt.
+      JETON_CLAUDE_PRESENT: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,4 +35,41 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add indice
           git diff --cached --quiet || git commit -m "Agent du soir : $(date +%F)"
+          git push
+
+      # --- Météo des actualités (mode observateur : ne touche jamais au portefeuille) ---
+      - name: Rassembler les nouvelles du soir
+        if: env.JETON_CLAUDE_PRESENT == 'true'
+        continue-on-error: true
+        run: python recuperer_actualites.py
+      - name: Claude lit les nouvelles
+        if: env.JETON_CLAUDE_PRESENT == 'true'
+        continue-on-error: true   # une panne ici ne doit pas faire échouer l'agent
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: --model claude-haiku-5-5 --max-turns 8 --allowedTools "Read,Write,Edit"
+          prompt: |
+            Tu es l'observateur des actualités d'AgentBourse, un portefeuille FICTIF d'actions conformes à la charia.
+            Lis donnees_actualites/du_jour.md (titres du jour) et indice/composition.csv (actions du portefeuille).
+            Tu ne modifies AUCUN autre fichier que indice/meteo.md et indice/meteo.csv. Tu ne passes aucun ordre.
+
+            1. Ajoute EN HAUT de indice/meteo.md (crée-le s'il manque, avec le titre « # Météo des actualités »
+               sous lequel viennent les jours, le plus récent d'abord) une section « ## AAAA-MM-JJ » en français simple :
+               - **Niveau de risque** : calme, tendu ou crise, avec une phrase qui explique pourquoi.
+               - **À retenir** : 3 à 5 points (annonces de dirigeants, banques centrales, guerres, sanctions,
+                 droits de douane, matières premières) et ce qu'ils pourraient changer pour les marchés.
+               - **Actions du portefeuille concernées** : symbole, effet possible (favorable / défavorable / incertain), une phrase.
+               - **Alertes de conformité** : une entreprise du portefeuille liée à l'alcool, aux armes, aux jeux d'argent,
+                 au porc, aux intérêts, à l'occupation de territoires palestiniens ou à un scandale grave. Écris « aucune » sinon.
+               Ne cite que des faits présents dans les titres ; si un titre est ambigu, dis-le. Pas de conseil d'investissement.
+            2. Ajoute à la fin de indice/meteo.csv une ligne « AAAA-MM-JJ,niveau » (crée le fichier avec l'en-tête
+               « date,niveau » s'il manque). Le niveau est exactement calme, tendu ou crise.
+      - name: Enregistrer la météo
+        if: env.JETON_CLAUDE_PRESENT == 'true'
+        continue-on-error: true
+        run: |
+          for f in indice/meteo.md indice/meteo.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet || git commit -m "Météo des actualités : $(date +%F)"
           git push
