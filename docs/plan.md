@@ -7,7 +7,7 @@
 - Détail de fonctionnement : `docs/fonctionnement-v1.md`. Chiffres et étapes datés : `docs/historique.md`.
 
 ## Prochaine étape
-- Vérifier les premiers soirs de l'agent sur GitHub (onglet Actions du dépôt).
+- Agent du soir réparé le 18/12 (iShares a changé son site le 9/12 ; on lit maintenant ses données JSON). Si un mail « failed » revient : `gh run view <id> --log-failed`.
 - Une même entreprise peut entrer deux fois (ex. Samsung actions ordinaires et préférentielles) : à regrouper.
 - Mettre le tableau de bord en ligne (Streamlit Community Cloud, gratuit) pour le CV.
 - Vérifier la mise à jour 2026 de la base ONU des colonies (214 entreprises annoncées) et compléter la liste.
