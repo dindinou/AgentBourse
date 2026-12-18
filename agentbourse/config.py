@@ -111,7 +111,10 @@ SIMILARITE_MIN = 0.6          # 0 à 1 : à partir de quand un nom connu « ress
 
 # --- Avis des ETF islamiques (deuxième vérification) -----------------------------
 # Composition téléchargée sur les sites des fonds, gardée dans donnees_etf/.
-_ISHARES = "https://www.ishares.com/ch/individual/en/products/{id}/x/1495092304805.ajax?fileType=csv&fileName=X_holdings&dataType=fund"
+# Données de composition du nouveau site iShares (décembre 2026 : l'ancien lien CSV renvoie une page web).
+_ISHARES = ("https://www.ishares.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data"
+            "?appSubType=ISHARES&appType=PRODUCT_PAGE&component=holdings.all&locale=en_CH&portfolioId={id}"
+            "&targetSite=ishares-ch&userType=individual&excludeContent=true")
 FONDS_ISLAMIQUES = {
     "iswd": {"nom": "iShares MSCI World Islamic", "url": _ISHARES.format(id=251394), "format": "ishares"},
     "isus": {"nom": "iShares MSCI USA Islamic", "url": _ISHARES.format(id=251393), "format": "ishares"},

@@ -4,6 +4,7 @@ Ces fonds utilisent des données payantes, plus complètes que les nôtres.
 """
 import csv
 import difflib
+import json
 import re
 import time
 import unicodedata
@@ -25,6 +26,8 @@ SUFFIXES = {
     "Singapore Exchange": ".SI", "Omx Nordic Exchange Copenhagen A/S": ".CO",
     "Nasdaq Omx Helsinki Ltd.": ".HE", "Tel Aviv Stock Exchange": ".TA", "Oslo Bors Asa": ".OL",
     "Nasdaq Omx Nordic": ".ST", "Euronext Brussels": ".BR",
+    # Noms utilisés par le nouveau site iShares (décembre 2026).
+    "Nyse Euronext - Euronext Brussels": ".BR", "Deutsche Boerse Xetra": ".DE", "Cboe BZX": "",
     "Saudi Stock Exchange": ".SR", "Bursa Malaysia": ".KL", "National Stock Exchange Of India": ".NS",
     "Shanghai Stock Exchange": ".SS", "Shenzhen Stock Exchange": ".SZ", "Korea Exchange (Stock Market)": ".KS",
     "Taiwan Stock Exchange": ".TW", "Gretai Securities Market": ".TWO", "Johannesburg Stock Exchange": ".JO",
@@ -81,7 +84,7 @@ def symbole_yahoo(code: str, bourse: str) -> str | None:
 
 def telecharger(cle: str, fonds: dict) -> Path:
     """Télécharge la composition d'un fonds si elle manque ou est trop vieille."""
-    chemin = DOSSIER / f"{cle}.csv"
+    chemin = DOSSIER / f"{cle}.{'json' if fonds['format'] == 'ishares' else 'csv'}"
     age_max = config.ETF_RAFRAICHIR_APRES_JOURS * 86400
     if chemin.exists() and time.time() - chemin.stat().st_mtime < age_max:
         return chemin
@@ -101,10 +104,22 @@ def lire(cle: str, fonds: dict) -> list[Ligne]:
     if fonds["format"] == "spfunds":
         return [Ligne(l["StockTicker"].replace(".", "-"), l["SecurityName"])
                 for l in csv.DictReader(lignes) if l.get("StockTicker")]
-    debut = next(i for i, l in enumerate(lignes) if l.startswith("Ticker,"))
-    return [Ligne(symbole_yahoo(l["Ticker"], l["Exchange"]), l["Name"],
-                  float(l["Weight (%)"].replace("’", "").replace(",", "") or 0), l["Market Currency"])
-            for l in csv.DictReader(lignes[debut:]) if l.get("Asset Class") == "Equity" and l.get("Ticker")]
+    return lire_ishares(texte)
+
+
+def lire_ishares(texte: str) -> list[Ligne]:
+    """Le site iShares donne une colonne par information (codes, noms, poids...), dans le même ordre."""
+    try:
+        colonnes = json.loads(texte)["componentsByNameMap"]["holdings"]["containersByNameMap"]["all"][
+            "dataPointsByNameMap"]
+    except (ValueError, KeyError) as erreur:
+        raise RuntimeError("Le format des compositions iShares a changé : lecture à mettre à jour.") from erreur
+    valeur = lambda nom: colonnes[nom]["value"]
+    return [Ligne(symbole_yahoo(code, bourse), nom, float(poids or 0), devise)
+            for code, bourse, nom, poids, devise, classe in zip(
+                valeur("ticker"), valeur("exchange"), valeur("issueName"), valeur("holdingPercent"),
+                valeur("marketCurrencyCode"), valeur("assetClass"))
+            if classe == "Equity" and code]
 
 
 def _present(symbole: str, nom: str, lignes: list[Ligne], noms: list[str]) -> bool:
