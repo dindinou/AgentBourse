@@ -101,3 +101,7 @@ Argent fictif uniquement. Pas un conseil en investissement.
 ## 2026-12-30
 
 - Portefeuille fictif : **10 510.25 €** ; indice : 105.22 (base 100 au lancement).
+
+## 2026-12-31
+
+- Portefeuille fictif : **10 520.40 €** ; indice : 105.32 (base 100 au lancement).
