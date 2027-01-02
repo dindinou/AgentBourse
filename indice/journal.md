@@ -105,3 +105,11 @@ Argent fictif uniquement. Pas un conseil en investissement.
 ## 2026-12-31
 
 - Portefeuille fictif : **10 520.40 €** ; indice : 105.32 (base 100 au lancement).
+
+## 2027-01-01
+
+- **Recomposition trimestrielle** : 751 actions analysées, **519 retenues**. Détail des résultats : 519 majoritaire, 117 minoritaire, 52 non_conforme, 30 insuffisant, 22 a_verifier, 11 citee_onu.
+- Entrées : 000636.SZ, 000988.SZ, 002241.SZ, 002353.SZ, 002409.SZ, 002484.SZ, 002532.SZ, 002920.SZ, 003550.KS, 006400.KS, 011070.KS, 086280.KS, 2344.TW, 2345.TW, 2357.TW, 285A.T, 300054.SZ, 300285.SZ, 301217.SZ, 301377.SZ, 600378.SS, 601869.SS, 6762.T, 6857.T, 6869.HK, 688037.SS, 688099.SS, 688172.SS, 688256.SS, 688271.SS, 688361.SS, 688498.SS, 688521.SS, 688548.SS, 8046.TW, 9880.HK, BH-R.BK, COFORGE.NS, ERIC-B.ST, GMD.AX, INF.L, LENSKART.NS, LOTB.BR, MT.AS, NVR, P, PH, PHIA.AS, QIA.DE, ROST, SWKS, UCB.BR, VYLR.
+- Sorties : ABF.L, COO, CRS, HLMA.L, HUBB, ISRG, NESTE.HE, ON, REGN, TCS.NS, TOU.TO, VEDL.NS.
+- Achats et ventes fictifs pour revenir aux poids cibles : frais 1.60 €.
+- Portefeuille fictif : **10 518.80 €** ; indice : 105.32 (base 100 au lancement).
